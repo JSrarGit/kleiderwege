@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kleiderspende zur Übergabe an der Geschäftsstelle oder zur Abholung im Einzugsgebiet registrieren.">
+  <meta name="theme-color" content="#edf4f0">
+  <title>Kleiderspende registrieren | Kleiderwege</title>
+  <link rel="icon" href="assets/kleiderwege.png" type="image/png">
+  <link rel="stylesheet" href="vendor/bootstrap-5.3.8.min.css">
+  <link rel="stylesheet" href="assets/kleiderwege.css">
+  <script type="module" src="assets/kleiderwege.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Zum Inhalt</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#registrierung">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Kleiderwege</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="primary-nav">
+          <li><a href="#registrierung" aria-current="location">Registrierung</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#zielgebiete">Zielgebiete</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hauptinhalt" tabindex="-1">
+    <div id="registration-view">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="container intro-inner">
+          <div>
+            <h1 id="page-title">Kleiderspende <span>registrieren</span></h1>
+            <p>Das Zielgebiet deiner Spende wählst du selbst.</p>
+          </div>
+          <div class="weave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <div class="container registration-layout">
+        <div class="row g-4 align-items-start">
+          <section class="col-lg-8" id="registrierung" aria-labelledby="form-title">
+            <div class="form-panel">
+              <h2 id="form-title" tabindex="-1">Deine Spende</h2>
+              <p class="test-data-note">Dies ist eine Demo. Gib bitte nur Testdaten ein.</p>
+              <noscript><p>Für die Registrierung muss JavaScript im Browser aktiviert sein.</p></noscript>
+
+              <form id="donation-form" novalidate autocomplete="off">
+                <fieldset class="mode-section">
+                  <legend>Wie übergibst du die Kleidung?</legend>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="choice-card">
+                        <input class="form-check-input" type="radio" name="method" value="office" required aria-describedby="error-method">
+                        <span>
+                          <strong>Übergabe an der Geschäftsstelle</strong>
+                          <span class="choice-detail">Persönlich vor Ort</span>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="choice-card">
+                        <input class="form-check-input" type="radio" name="method" value="pickup" required aria-describedby="error-method">
+                        <span>
+                          <strong>Abholung</strong>
+                          <span class="choice-detail">Durch ein Sammelfahrzeug</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                  <p class="field-error" id="error-method" hidden></p>
+                </fieldset>
+
+                <fieldset class="form-section" id="donation-details" hidden disabled>
+                  <legend>Angaben zur Kleidung</legend>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="form-label" for="clothing">Kleidungsart</label>
+                      <select class="form-select" id="clothing" name="clothing" required aria-describedby="error-clothing">
+                        <option value="">Bitte auswählen</option>
+                      </select>
+                      <p class="field-error" id="error-clothing" hidden></p>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="region">Krisengebiet</label>
+                      <select class="form-select" id="region" name="region" required aria-describedby="error-region">
+                        <option value="">Bitte auswählen</option>
+                      </select>
+                      <p class="field-error" id="error-region" hidden></p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-section" id="pickup-address" hidden disabled>
+                  <legend>Abholadresse</legend>
+                  <p class="field-hint" id="postcode-hint"></p>
+                  <div class="row g-3">
+                    <div class="col-7 col-sm-8">
+                      <label class="form-label" for="street">Straße</label>
+                      <input class="form-control" id="street" name="street" required aria-describedby="error-street">
+                      <p class="field-error" id="error-street" hidden></p>
+                    </div>
+                    <div class="col-5 col-sm-4">
+                      <label class="form-label" for="houseNumber">Hausnummer</label>
+                      <input class="form-control" id="houseNumber" name="houseNumber" required aria-describedby="error-houseNumber">
+                      <p class="field-error" id="error-houseNumber" hidden></p>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                      <label class="form-label" for="postcode">PLZ</label>
+                      <input class="form-control" id="postcode" name="postcode" inputmode="numeric" required aria-describedby="postcode-hint error-postcode">
+                      <p class="field-error" id="error-postcode" hidden></p>
+                    </div>
+                    <div class="col-12 col-sm-8">
+                      <label class="form-label" for="city">Ort</label>
+                      <input class="form-control" id="city" name="city" required aria-describedby="error-city">
+                      <p class="field-error" id="error-city" hidden></p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div id="form-actions" class="form-actions" hidden>
+                  <button type="submit" class="btn btn-forest">Spende registrieren</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <aside class="col-lg-4" id="ablauf" aria-labelledby="process-title" tabindex="-1">
+            <div class="process-panel">
+              <h2 id="process-title">So kommt die Spende an</h2>
+              <div class="process-item">
+                <h3>Geschäftsstelle</h3>
+                <p>Erfasse deine Spende vor Ort am Tablet.</p>
+                <address id="office-address"></address>
+              </div>
+              <div class="process-item">
+                <h3>Abholung</h3>
+                <p>Für die Abholung müssen die ersten beiden Ziffern deiner PLZ mit denen der Geschäftsstelle übereinstimmen.</p>
+                <p class="service-area" id="service-area"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section class="container destinations" id="zielgebiete" aria-labelledby="destinations-title" tabindex="-1">
+        <h2 id="destinations-title">Zielgebiete</h2>
+        <p class="destination-intro">Die Lageberichte dokumentieren die Auswahl für diesen Prototyp.</p>
+        <div class="row g-3" id="destination-list"></div>
+      </section>
+    </div>
+
+    <section class="confirmation" id="bestaetigung" aria-labelledby="confirmation-title" hidden>
+      <div class="container">
+        <div class="summary-panel">
+          <div class="summary-heading">
+            <span class="success-mark" aria-hidden="true"></span>
+            <div>
+              <h1 id="confirmation-title" tabindex="-1">Spende registriert</h1>
+              <p>Deine Angaben aus der Demo-Registrierung</p>
+            </div>
+          </div>
+          <div class="summary-groups">
+            <section class="summary-group" aria-labelledby="summary-donation-title">
+              <h2 id="summary-donation-title">Spende</h2>
+              <dl class="summary-list">
+                <div><dt>Kleidungsart</dt><dd id="summary-clothing"></dd></div>
+                <div><dt>Krisengebiet</dt><dd id="summary-region"></dd></div>
+              </dl>
+            </section>
+            <section class="summary-group" aria-labelledby="summary-registration-title">
+              <h2 id="summary-registration-title">Übergabe, Zeit und Ort</h2>
+              <dl class="summary-list">
+                <div><dt>Übergabeart</dt><dd id="summary-method"></dd></div>
+                <div><dt>Registriert am</dt><dd id="summary-datetime"></dd></div>
+                <div><dt>Ort</dt><dd id="summary-address"></dd></div>
+              </dl>
+            </section>
+          </div>
+          <a class="btn btn-forest" href="#registrierung">Weitere Spende registrieren</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="hinweise" aria-labelledby="legal-title" tabindex="-1">
+    <div class="container footer-inner">
+      <h2 id="legal-title">Rechtliche Hinweise</h2>
+      <p>Kleiderwege ist ein fiktiver Vereinsauftritt für eine Fallstudie. Die Demo verarbeitet Eingaben während der Registrierung im Browser. Die verlinkten Lageberichte liegen auf den Websites der genannten Organisationen.</p>
+    </div>
+  </footer>
+</body>
+</html>
